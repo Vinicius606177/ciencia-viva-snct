@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prévia da identidade visual — Ciência Viva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="previa.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <p class="aviso-previa">Prévia da identidade visual (Etapa 1). As páginas do site ainda usam o visual antigo.</p>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="previa.html">
+        <img class="brand-logo" src="logo.jpg" alt="Logo do projeto Ciência Viva: flor com átomo" width="46" height="46">
+        <span class="brand-text">Ciência Viva<small>SNCT 2026</small></span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" class="main-nav" aria-label="Navegação principal">
+        <a href="#cientistas">Cientistas do Nordeste</a>
+        <a href="floriano.html">Ciência em Floriano</a>
+        <a class="nav-quiz" href="#temas">Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <p class="eyebrow">Semana Nacional de Ciência e Tecnologia 2026</p>
+          <h1>Grandes descobertas também têm nome de mulher.</h1>
+          <p class="lead">Conheça cientistas do Nordeste, pesquisadoras de Floriano e descubra com qual área da ciência você mais se parece.</p>
+        </div>
+        <nav class="portais" aria-label="Três caminhos do projeto">
+          <a class="portal" href="#cientistas"><strong>Cientistas do Nordeste</strong><span>Cinco trajetórias de pesquisa</span></a>
+          <a class="portal" href="floriano.html"><strong>Ciência em Floriano</strong><span>Pesquisadoras e entrevistas</span></a>
+          <a class="portal" href="#temas"><strong>Quiz</strong><span>Descubra sua afinidade</span></a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="cientistas">
+      <div class="container">
+        <p class="eyebrow">Cartões das cientistas</p>
+        <h2>Cinco trajetórias do Nordeste</h2>
+        <p class="section-sub">Os cartões usam os dados reais do projeto. Clique em um deles para abrir o modal.</p>
+        <div class="card-grid grid-h" id="grade-cientistas"></div>
+      </div>
+    </section>
+
+    <section class="section" id="temas">
+      <div class="container">
+        <p class="eyebrow">Temas do quiz</p>
+        <h2>Cada resultado muda o cenário inteiro</h2>
+        <p class="section-sub">Escolha uma área para ver como a interface do resultado muda de cor, forma, tipografia e ilustração.</p>
+        <div class="seletor" role="group" aria-label="Escolher área para a prévia">
+          <button type="button" data-tema="vida" aria-pressed="true">Ciências biológicas</button>
+          <button type="button" data-tema="exatas" aria-pressed="false">Ciências exatas</button>
+          <button type="button" data-tema="humanas" aria-pressed="false">Ciências humanas</button>
+        </div>
+        <div class="palco" id="palco" data-tema="vida">
+          <div class="deco deco-vida" aria-hidden="true"></div>
+          <div class="deco deco-exatas" aria-hidden="true"></div>
+          <div class="deco deco-humanas" aria-hidden="true"></div>
+          <h3 id="palco-titulo">Sua afinidade é com as Ciências biológicas</h3>
+          <div class="resultado" aria-live="polite">
+            <p style="margin:0">Cientista relacionada</p>
+            <p style="margin:0"><strong id="palco-nome"></strong><br><span id="palco-area"></span></p>
+          </div>
+          <button class="btn" type="button" tabindex="-1" aria-hidden="true">Refazer o quiz</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <img class="footer-logo" src="logo.jpg" alt="" width="62" height="62">
+        <p class="footer-title">Ciência Viva: Mulheres, Território e Descobertas</p>
+        <p>Toda menina pode ser cientista.</p>
+      </div>
+      <nav aria-label="Navegação do rodapé">
+        <p class="footer-label">Navegue</p>
+        <a href="#cientistas">Cientistas do Nordeste</a>
+        <a href="floriano.html">Ciência em Floriano</a>
+        <a href="#temas">Quiz</a>
+      </nav>
+      <div>
+        <p class="footer-label">Fontes e créditos</p>
+        <p>Biografias: Academia Brasileira de Ciências, UFPE, UEPB, UFRN e UFBA. Créditos das fotos: a preencher.</p>
+      </div>
+    </div>
+    <p class="footer-bottom container">SNCT 2026 · Floriano, Piauí</p>
+  </footer>
+
+  <dialog id="modal" aria-labelledby="modal-titulo">
+    <button class="modal-close" aria-label="Fechar janela">×</button>
+    <div id="modal-corpo"></div>
+  </dialog>
+
+  <script src="main.js"></script>
+  <script>
+    // Prévia do tema do quiz: usa as cientistas reais de main.js
+    const palco = document.getElementById("palco");
+    const nomes = { vida: "Ciências biológicas", exatas: "Ciências exatas", humanas: "Ciências humanas" };
+    function aplicarTema(t) {
+      const c = cientistas.find((x) => (t === "exatas" ? ["exatas", "tec"].includes(x.tema) : x.tema === t));
+      palco.dataset.tema = t;
+      document.getElementById("palco-titulo").textContent = "Sua afinidade é com as " + nomes[t];
+      document.getElementById("palco-nome").textContent = c.nome;
+      document.getElementById("palco-area").textContent = c.area;
+      document.querySelectorAll(".seletor button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.tema === t));
+    }
+    document.querySelector(".seletor").addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-tema]");
+      if (b) aplicarTema(b.dataset.tema);
+    });
+    aplicarTema("vida");
+  </script>
+</body>
+</html>

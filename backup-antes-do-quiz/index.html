@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ciência Viva — Mulheres nordestinas na ciência</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta name="description" content="Ciência Viva: mulheres que transformam a ciência no Nordeste e pesquisadoras de Floriano. Projeto da SNCT 2026.">
+  <link rel="icon" href="logo.jpg">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <!-- CABEÇALHO. A logo é o arquivo logo.jpg: substitua o arquivo (ou o nome em src) nas 3 páginas. -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="logo.jpg" alt="Logo do projeto Ciência Viva: flor com átomo" width="46" height="46">
+        <span class="brand-text">Ciência Viva<small>SNCT 2026</small></span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" class="main-nav" aria-label="Navegação principal">
+        <a href="index.html" aria-current="page">Cientistas do Nordeste</a>
+        <a href="floriano.html">Ciência em Floriano</a>
+        <a class="nav-quiz" href="quiz.html">Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ABERTURA: título e três portais em arco -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <p class="eyebrow">Semana Nacional de Ciência e Tecnologia 2026</p>
+          <h1>Grandes descobertas também têm nome de mulher.</h1>
+          <p class="lead">Conheça cientistas do Nordeste, pesquisadoras de Floriano e descubra com qual área da ciência você mais se parece.</p>
+        </div>
+        <nav class="portais" aria-label="Três caminhos do projeto">
+          <a class="portal" href="#cientistas"><strong>Cientistas do Nordeste</strong><span>Cinco trajetórias de pesquisa</span></a>
+          <a class="portal" href="floriano.html"><strong>Ciência em Floriano</strong><span>Pesquisadoras e entrevistas</span></a>
+          <a class="portal" href="quiz.html"><strong>Quiz</strong><span>Descubra sua afinidade</span></a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- APRESENTAÇÃO -->
+    <section class="section">
+      <div class="container narrow">
+        <h2>Por que reconhecer essas mulheres?</h2>
+        <p>Muitas descobertas importantes foram feitas por mulheres cuja história pouco aparece nos livros. Valorizar a produção científica do Nordeste mostra a crianças e jovens que a ciência também é feita aqui, por pessoas parecidas com elas.</p>
+      </div>
+    </section>
+
+    <!-- CARTÕES (gerados por main.js a partir da lista "cientistas") -->
+    <section class="section section-alt" id="cientistas">
+      <div class="container">
+        <p class="eyebrow">Cinco trajetórias</p>
+        <h2>Cientistas do Nordeste</h2>
+        <p class="section-sub">Cinco formas de fazer ciência. Clique em um cartão para saber mais.</p>
+        <div class="card-grid grid-h" id="grade-cientistas"></div>
+      </div>
+    </section>
+
+    <!-- DESTAQUE -->
+    <section class="section">
+      <div class="container">
+        <div class="feature">
+          <img class="feature-logo" src="logo.jpg" alt="" width="68" height="68">
+          <blockquote>A ciência cresce mais forte quando todas as vozes são ouvidas.</blockquote>
+          <p>Perto de nós, em Floriano, também há mulheres pesquisando, ensinando e descobrindo.</p>
+          <a class="btn btn-primary" href="floriano.html">Conheça as cientistas de Floriano</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAMADA PARA O QUIZ -->
+    <section class="section">
+      <div class="container">
+        <div class="quiz-cta">
+          <div>
+            <p class="eyebrow">Quiz interativo</p>
+            <h2>Qual cientista você vai conhecer hoje?</h2>
+            <p>Responda a algumas perguntas rápidas e descubra uma pesquisadora com quem você tem afinidade.</p>
+            <a class="btn btn-primary" href="quiz.html">Começar o quiz</a>
+          </div>
+          <div class="quiz-art" aria-hidden="true"><span>?</span><img src="logo.jpg" alt="" width="74" height="74"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <img class="footer-logo" src="logo.jpg" alt="Logo do projeto Ciência Viva" width="62" height="62">
+        <p class="footer-title">Ciência Viva: Mulheres, Território e Descobertas</p>
+        <p>Toda menina pode ser cientista. Valorizar as mulheres na ciência é construir um futuro mais justo.</p>
+      </div>
+      <nav aria-label="Navegação do rodapé">
+        <p class="footer-label">Navegue</p>
+        <a href="index.html">Cientistas do Nordeste</a>
+        <a href="floriano.html">Ciência em Floriano</a>
+        <a href="quiz.html">Quiz</a>
+      </nav>
+      <div>
+        <p class="footer-label">Equipe Cientistas do Futuro</p>
+        <ul class="tags"><li>João</li><li>Roti</li><li>Tanandra</li><li>Cindy</li><li>Vinícius</li></ul>
+      </div>
+      <div>
+        <p class="footer-label">Fontes e créditos</p>
+        <!-- Liste aqui as fontes das biografias e os créditos de cada foto. -->
+        <p>Biografias: Academia Brasileira de Ciências, UFPE, UEPB, UFRN e UFBA. Créditos das fotos: <em>a preencher</em>.</p>
+      </div>
+    </div>
+    <p class="footer-bottom container">SNCT 2026 · Floriano, Piauí</p>
+  </footer>
+
+  <dialog id="modal" aria-labelledby="modal-titulo">
+    <button class="modal-close" aria-label="Fechar janela">×</button>
+    <div id="modal-corpo"></div>
+  </dialog>
+
+  <script src="main.js"></script>
+</body>
+</html>

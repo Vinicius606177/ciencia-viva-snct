@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prévia — Ciência em Floriano — Ciência Viva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="logo.jpg">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="floriano-previa.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <p class="aviso-previa">Prévia de Floriano, ainda não aprovada. O conteúdo marcado como provisório será substituído pelo material real.</p>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="logo.jpg" alt="Logo do projeto Ciência Viva: flor com átomo" width="46" height="46">
+        <span class="brand-text">Ciência Viva<small>SNCT 2026</small></span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" class="main-nav" aria-label="Navegação principal">
+        <a href="index.html">Cientistas do Nordeste</a>
+        <a href="floriano-previa.html" aria-current="page">Ciência em Floriano</a>
+        <a class="nav-quiz" href="quiz.html">Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="f-hero">
+      <div class="container f-hero-grid">
+        <div>
+          <p class="eyebrow">Floriano, Piauí</p>
+          <h1>A ciência acontece aqui.</h1>
+          <p class="lead">Nas escolas, nos institutos, nas universidades e nos espaços de pesquisa da nossa região, mulheres estudam, ensinam e descobrem todos os dias.</p>
+          <div class="button-row">
+            <a class="btn" href="#entrevistas">Assistir às entrevistas</a>
+            <a class="btn btn-light" href="#pesquisadoras">Conhecer as pesquisadoras</a>
+          </div>
+        </div>
+        <div class="tela" role="img" aria-label="Espaço reservado para o vídeo ou a imagem de abertura">
+          <div><span class="play" aria-hidden="true"></span><p>Vídeo ou imagem de abertura</p><span class="provisorio">A inserir</span></div>
+        </div>
+      </div>
+      <div class="container"><div class="perfura" aria-hidden="true"></div></div>
+    </section>
+
+    <section class="f-arquivo" id="pesquisadoras">
+      <div class="container">
+        <p class="eyebrow">Arquivo de memória e pesquisa local</p>
+        <h2>Pesquisadoras de Floriano</h2>
+        <p class="section-sub">Escolha uma pesquisadora para abrir sua ficha.</p>
+        <div class="arq">
+          <div class="indice" role="tablist" aria-label="Pesquisadoras" id="indice"></div>
+          <article class="ficha" id="ficha" role="tabpanel" aria-live="polite"></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="f-cinema" id="entrevistas">
+      <div class="container">
+        <p class="eyebrow">Arquivo audiovisual</p>
+        <h2>Entrevistas</h2>
+        <div class="cinema">
+          <div class="tela player" id="player"></div>
+          <div class="roteiro" id="roteiro" aria-live="polite"></div>
+        </div>
+        <div class="capas" id="grade-videos" role="group" aria-label="Escolher entrevista"></div>
+      </div>
+    </section>
+
+    <section class="f-territorio">
+      <div class="container">
+        <blockquote>Reconhecer a ciência local é mostrar que o futuro também começa aqui.</blockquote>
+        <p>Nem toda descoberta acontece longe. Aqui apresentamos pesquisadoras de Floriano e suas áreas de atuação.</p>
+        <ul class="areas" aria-label="Áreas de atuação">
+          <li>biologia</li><li>tecnologia</li><li>meio ambiente</li><li>ciências sociais</li><li>ciências exatas</li>
+        </ul>
+        <div class="button-row">
+          <a class="btn" href="index.html#cientistas">Cientistas do Nordeste</a>
+          <a class="btn btn-light" href="quiz.html">Fazer o quiz</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <img class="footer-logo" src="logo.jpg" alt="Logo do projeto Ciência Viva" width="62" height="62">
+        <p class="footer-title">Ciência Viva: Mulheres, Território e Descobertas</p>
+        <p>Toda menina pode ser cientista. Valorizar as mulheres na ciência é construir um futuro mais justo.</p>
+      </div>
+      <nav aria-label="Navegação do rodapé">
+        <p class="footer-label">Navegue</p>
+        <a href="index.html">Cientistas do Nordeste</a>
+        <a href="floriano-previa.html">Ciência em Floriano</a>
+        <a href="quiz.html">Quiz</a>
+      </nav>
+      <div>
+        <p class="footer-label">Equipe Cientistas do Futuro</p>
+        <ul class="tags"><li>João</li><li>Roti</li><li>Tanandra</li><li>Cindy</li><li>Vinícius</li></ul>
+      </div>
+      <div>
+        <p class="footer-label">Fontes e créditos</p>
+        <p>Biografias: Academia Brasileira de Ciências, UFPE, UEPB, UFRN e UFBA. Créditos das fotos: <em>a preencher</em>.</p>
+      </div>
+    </div>
+    <p class="footer-bottom container">SNCT 2026 · Floriano, Piauí</p>
+  </footer>
+
+  <dialog id="modal" aria-labelledby="modal-titulo">
+    <button class="modal-close" aria-label="Fechar janela">×</button>
+    <div id="modal-corpo"></div>
+  </dialog>
+
+  <script src="main.js"></script>
+  <script src="floriano.js"></script>
+  <script>
+    // Usa os dados de floriano.js (listas "pesquisadoras" e "entrevistas") e redesenha em outra composição.
+    const sil = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c0-4.8 3.8-8 8.5-8s8.5 3.2 8.5 8z"/></svg>';
+    const $ = (id) => document.getElementById(id);
+    let pesq = 0, vid = 0;
+
+    function desenharIndice() {
+      $("indice").innerHTML = pesquisadoras.map((p, i) =>
+        `<button role="tab" id="tab-${i}" aria-selected="${i === pesq}" aria-controls="ficha" tabindex="${i === pesq ? 0 : -1}" data-i="${i}"><b>${String(i + 1).padStart(2, "0")}</b><span>${p.nome}<small>${p.area}</small></span></button>`).join("");
+    }
+    function desenharFicha() {
+      const p = pesquisadoras[pesq], e = entrevistas[pesq];
+      $("ficha").setAttribute("aria-labelledby", "tab-" + pesq);
+      $("ficha").innerHTML = `
+        <div class="retrato">${p.foto ? `<img src="${p.foto}" alt="${p.altFoto}">` : `<div>${sil}Retrato a inserir</div>`}</div>
+        <div>
+          ${p.pendente ? '<span class="provisorio">Conteúdo provisório</span>' : ""}
+          <h3>${p.nome}</h3>
+          <p>${p.resumo}</p>
+          <dl>
+            <div><dt>Área</dt><dd>${p.area}</dd></div>
+            <div><dt>Instituição</dt><dd>${p.instituicao || "A confirmar"}</dd></div>
+            <div><dt>Entrevista</dt><dd>${e ? e.titulo : "Sem entrevista"}</dd></div>
+            ${p.pendente ? `<div><dt>Pendente</dt><dd>${p.pendente}</dd></div>` : ""}
+          </dl>
+          <button class="btn" type="button" id="ver-entrevista">Ver a entrevista</button>
+        </div>`;
+    }
+    function playerHTML(e) {
+      if (!e.src) return `<div><span class="play" aria-hidden="true"></span><p>Vídeo ainda não disponível</p><span class="provisorio">A inserir</span></div>`;
+      if (e.tipo === "embed") return `<iframe src="${e.src}" title="${e.titulo}" allowfullscreen loading="lazy"></iframe>`;
+      return `<video controls src="${e.src}">Seu navegador não abre este vídeo.</video>`;
+    }
+    function desenharEntrevista() {
+      const e = entrevistas[vid];
+      $("player").innerHTML = playerHTML(e);
+      $("roteiro").innerHTML = `<h3>${e.titulo}</h3><p>${e.pesquisadora}</p><details><summary>Ler transcrição</summary><p>${e.transcricao || "Transcrição a preencher depois da gravação."}</p></details>`;
+      $("grade-videos").innerHTML = entrevistas.map((x, i) =>
+        `<button class="capa" type="button" aria-pressed="${i === vid}" data-i="${i}"><strong>${x.titulo}</strong><span>${x.pesquisadora}</span></button>`).join("");
+    }
+    function escolherPesq(i, foco) {
+      pesq = i; desenharIndice(); desenharFicha();
+      if (foco) $("tab-" + i).focus();
+    }
+    $("indice").addEventListener("click", (ev) => { const b = ev.target.closest("[data-i]"); if (b) escolherPesq(+b.dataset.i); });
+    $("indice").addEventListener("keydown", (ev) => {
+      const n = pesquisadoras.length, k = ev.key;
+      const d = ["ArrowDown", "ArrowRight"].includes(k) ? 1 : ["ArrowUp", "ArrowLeft"].includes(k) ? -1 : 0;
+      if (d) { ev.preventDefault(); escolherPesq((pesq + d + n) % n, true); }
+    });
+    $("ficha").addEventListener("click", (ev) => {
+      if (!ev.target.closest("#ver-entrevista")) return;
+      vid = pesq; desenharEntrevista(); $("entrevistas").scrollIntoView({ behavior: "smooth" });
+    });
+    $("grade-videos").addEventListener("click", (ev) => {
+      const b = ev.target.closest("[data-i]"); if (b) { vid = +b.dataset.i; desenharEntrevista(); }
+    });
+    desenharIndice(); desenharFicha(); desenharEntrevista();
+  </script>
+</body>
+</html>

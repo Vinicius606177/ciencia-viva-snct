@@ -1,0 +1,4 @@
+Coloque aqui TODOS os arquivos da exportação web do Godot (index.html, index.js, index.wasm, index.pck, index.audio.worklet.js etc.),
+mantendo o nome index.html. A página laboratorio360.html carrega laboratorio360/index.html.
+Exportação: Godot 4.7 > Projeto > Exportar > preset "Web" (sem depuração) ou
+  godot --headless --path . --export-release "Web" <destino>/index.html

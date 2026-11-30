@@ -1,0 +1,175 @@
+/* ===== 1. VARIÁVEIS ===== */
+:root {
+  --petroleo: #174E4A; --menta: #DCEEE5; --coral: #E97860; --sol: #F4D36D; --creme: #FFF9EF; --grafite: #293432;
+  --fonte-titulo: "Fraunces", Georgia, "Times New Roman", serif;
+  --fonte-texto: "Inter", "Segoe UI", Arial, sans-serif;
+  --raio: 22px; --sombra: 0 8px 22px rgba(23, 78, 74, .13);
+}
+
+/* ===== 2. BASE ===== */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { margin: 0; background: var(--creme); color: var(--grafite); font-family: var(--fonte-texto); line-height: 1.7; font-size: 1.05rem; overflow-x: hidden; }
+h1, h2, h3 { font-family: var(--fonte-titulo); color: var(--petroleo); line-height: 1.15; margin: 0 0 .6em; font-weight: 600; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.9rem); letter-spacing: -.02em; }
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); }
+img { max-width: 100%; }
+a { color: var(--petroleo); }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+.container { width: min(1120px, 92%); margin-inline: auto; }
+.narrow { max-width: 720px; text-align: center; }
+.lead { font-size: 1.15rem; max-width: 34em; }
+.eyebrow { font-weight: 600; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: #B4442D; margin: 0 0 .8rem; } /* detalhe de revista */
+.skip-link { position: absolute; left: -999px; background: var(--sol); padding: .5rem 1rem; z-index: 99; }
+.skip-link:focus { left: 8px; top: 8px; }
+
+/* ===== 3. CABEÇALHO ===== */
+.site-header { background: var(--petroleo); position: sticky; top: 0; z-index: 10; border-bottom: 3px solid var(--coral); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; padding: .8rem 0; flex-wrap: wrap; gap: .5rem; }
+.brand { display: flex; align-items: center; gap: .75rem; color: #fff; text-decoration: none; }
+.brand-logo { width: 46px; height: 46px; flex: none; }
+.brand-text { font-family: var(--fonte-titulo); font-weight: 600; font-size: 1.35rem; line-height: 1.1; }
+.brand-text small { display: block; font-family: var(--fonte-texto); font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--sol); font-weight: 500; }
+.main-nav { display: flex; gap: 1.6rem; align-items: center; }
+.main-nav a { color: #fff; text-decoration: none; padding: .4rem 0; font-weight: 500; font-size: .98rem; border-bottom: 3px solid transparent; transition: border-color .2s; }
+.main-nav a:hover { border-color: rgba(255,255,255,.5); }
+.main-nav a[aria-current="page"] { border-color: var(--coral); font-weight: 600; } /* indicador discreto */
+.main-nav a[href="quiz.html"] { background: var(--coral); color: #1d1d1d; padding: .5rem 1.2rem; border-radius: 999px; border: 0; font-weight: 600; }
+.main-nav a[href="quiz.html"][aria-current="page"] { outline: 2px solid var(--sol); }
+.menu-toggle { display: none; background: none; color: #fff; border: 2px solid #fff; border-radius: 999px; padding: .45rem 1.1rem; font: inherit; cursor: pointer; }
+
+/* ===== 4. BOTÕES ===== */
+.btn { display: inline-block; padding: .85rem 1.7rem; border-radius: 999px; font-weight: 600; text-decoration: none; border: 2px solid transparent; font-family: var(--fonte-texto); font-size: 1rem; cursor: pointer; transition: transform .2s, background .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-primary, .btn-coral { background: var(--coral); color: #1d1d1d; }
+.btn-primary:hover, .btn-coral:hover { background: #f08a74; }
+.btn-outline { border-color: var(--petroleo); color: var(--petroleo); }
+.btn-outline:hover { background: var(--menta); }
+.btn-light { border-color: #fff; color: #fff; }
+.btn-light:hover { background: rgba(255,255,255,.15); }
+.button-row { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.6rem; }
+.button-row.center { justify-content: center; }
+
+/* ===== 5. BANNERS ===== */
+.hero { padding: 4rem 0 5rem; background: radial-gradient(circle at 90% 10%, var(--menta) 0, transparent 45%), var(--creme); }
+.hero-inner { display: grid; grid-template-columns: 1.15fr .85fr; gap: 3rem; align-items: center; }
+.arch { position: relative; margin: 0 auto; width: min(380px, 100%); aspect-ratio: 4 / 5; background: var(--menta); border: 4px solid var(--petroleo); border-radius: 999px 999px 28px 28px; display: grid; place-items: end center; overflow: visible; }
+.arch > img:first-child { width: 62%; margin-bottom: 8%; }
+.arch-badge { position: absolute; width: 84px; height: 84px; right: -14px; top: 16%; box-shadow: var(--sombra); border-radius: 50%; }
+.arch > img.cover { width: 100%; height: 100%; object-fit: cover; margin: 0; border-radius: 999px 999px 24px 24px; }
+.page-banner { padding: 4rem 0 4.5rem; background: var(--menta); border-bottom: 6px solid var(--sol); }
+.selo { width: 190px; height: 190px; border-radius: 50%; background: var(--sol); border: 4px solid var(--petroleo); display: grid; place-content: center; text-align: center; margin-inline: auto; color: var(--petroleo); transform: rotate(-8deg); }
+.selo strong { font-family: var(--fonte-titulo); font-size: 1.6rem; line-height: 1.1; }
+.selo span { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; }
+
+/* ===== 6. SEÇÕES (com ondas nas bordas) ===== */
+.section { padding: 4rem 0; }
+.section-alt { background: var(--menta); position: relative; margin: 60px 0; }
+.section-alt::before, .section-alt::after { content: ""; position: absolute; left: 0; right: 0; height: 60px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath fill='%23DCEEE5' d='M0 35Q360 0 720 30T1440 25V60H0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.section-alt::before { top: -59px; }
+.section-alt::after { bottom: -59px; transform: scaleY(-1); }
+.section-sub { margin-top: -.2rem; margin-bottom: 2.2rem; }
+
+/* ===== 7. CARTÕES ===== */
+.card-grid { display: grid; gap: 1.6rem; }
+.grid-h { grid-template-columns: repeat(2, 1fr); }  /* index: 1 destaque + 4 em grade 2x2 */
+.grid-v { grid-template-columns: repeat(6, 1fr); }  /* Floriano: 3 em cima, 2 centralizados embaixo */
+.grid-v .card { grid-column: span 2; }
+.grid-v .card:nth-child(4) { grid-column: 2 / span 2; }
+.grid-v .card:nth-child(5) { grid-column: 4 / span 2; }
+.card { background: #fff; border-radius: var(--raio); box-shadow: var(--sombra); display: flex; flex-direction: column; gap: 1rem; padding: 1.1rem; position: relative; transition: transform .25s, box-shadow .25s; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(23,78,74,.18); }
+.grid-h .card { flex-direction: row; align-items: stretch; }
+.grid-h .card-destaque { grid-column: 1 / -1; background: var(--petroleo); color: #fff; padding: 1.6rem; gap: 2rem; }
+.card-destaque h3 { color: #fff; font-size: 1.7rem; }
+.card-foto { aspect-ratio: 4 / 5; border-radius: 999px 999px 16px 16px; background: var(--menta); display: grid; place-items: center; align-content: center; gap: .4rem; text-align: center; overflow: hidden; color: var(--petroleo); font-size: .85rem; font-weight: 600; padding: 1rem; }
+.card-foto img { width: 100%; height: 100%; object-fit: cover; padding: 0; }
+.card-foto svg { width: 46%; opacity: .55; }
+.grid-h .card-foto { flex: 0 0 38%; aspect-ratio: auto; min-height: 210px; }
+.grid-h .card-destaque .card-foto { flex-basis: 30%; min-height: 300px; }
+.card-corpo { display: flex; flex-direction: column; gap: .55rem; flex: 1; padding: .2rem .3rem .3rem; }
+.card-corpo h3 { font-size: 1.25rem; margin: 0; }
+.card-corpo p { margin: 0; font-size: .97rem; }
+.card-area { align-self: flex-start; font-size: .78rem; font-weight: 600; letter-spacing: .05em; padding: .2rem .8rem; border-radius: 999px; background: var(--menta); color: var(--petroleo); }
+.tema-vida .card-area { background: var(--menta); }
+.tema-humanas .card-area { background: var(--coral); color: #1d1d1d; }
+.tema-tec .card-area { background: var(--sol); color: var(--petroleo); }
+.tema-exatas .card-area { background: var(--petroleo); color: #fff; }
+.card-destaque .card-area { background: var(--sol); color: var(--petroleo); }
+.card-corpo .btn { margin-top: auto; align-self: flex-start; padding: .6rem 1.2rem; background: var(--petroleo); color: #fff; font-size: .95rem; }
+.card-corpo .btn::after { content: " →"; }
+.card-destaque .btn { background: var(--coral); color: #1d1d1d; }
+
+/* ===== 8. DESTAQUE E CHAMADA DO QUIZ ===== */
+.feature { background: var(--petroleo); color: #fff; border-radius: 28px; padding: 3.2rem 1.5rem; text-align: center; }
+.feature-logo { width: 68px; height: 68px; }
+.feature blockquote { font-family: var(--fonte-titulo); font-size: clamp(1.5rem, 3.2vw, 2.2rem); margin: 1rem auto; max-width: 700px; line-height: 1.25; }
+.quiz-cta { background: var(--sol); border-radius: 28px; padding: 3rem; display: grid; grid-template-columns: 1.2fr .8fr; gap: 2rem; align-items: center; overflow: hidden; }
+.quiz-cta .btn { margin-top: .6rem; }
+.quiz-art { position: relative; height: 230px; }
+.quiz-art span { position: absolute; inset: 0; margin: auto; width: 200px; height: 200px; border-radius: 62% 38% 55% 45%; background: var(--coral); display: grid; place-items: center; font: 600 5.5rem var(--fonte-titulo); color: var(--petroleo); }
+.quiz-art img { position: absolute; width: 84px; height: 84px; right: 6%; top: -4%; }
+
+/* ===== 9. RODAPÉ ===== */
+.site-footer { background: var(--petroleo) url("../img/mandacaru.svg") right 4% bottom 0 / 130px no-repeat; color: #fff; padding: 3.5rem 0 1.5rem; font-size: .95rem; margin-top: 2rem; }
+.footer-grid { display: grid; grid-template-columns: 1.5fr .8fr 1fr 1.2fr; gap: 2.2rem; }
+.footer-logo { width: 62px; height: 62px; }
+.footer-title { font-family: var(--fonte-titulo); font-size: 1.25rem; margin: .6rem 0 .4rem; }
+.footer-label { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--sol); font-weight: 600; margin: 0 0 .7rem; }
+.site-footer a { color: #fff; display: block; padding: .2rem 0; }
+.tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.tags li { background: rgba(255,255,255,.14); padding: .15rem .8rem; border-radius: 999px; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,.25); margin-top: 2.2rem; padding-top: 1.1rem; font-size: .85rem; opacity: .9; }
+
+/* ===== 10. MODAL ===== */
+dialog { border: none; border-radius: var(--raio); max-width: 580px; width: 92%; padding: 2rem; background: var(--creme); color: var(--grafite); box-shadow: 0 20px 50px rgba(0,0,0,.3); }
+dialog::backdrop { background: rgba(23, 78, 74, .6); }
+.modal-close { position: absolute; top: .6rem; right: .9rem; font-size: 1.9rem; line-height: 1; background: none; border: none; cursor: pointer; color: var(--petroleo); }
+.pendente { background: var(--menta); border-left: 5px solid var(--coral); padding: .8rem 1rem; border-radius: 10px; font-size: .93rem; }
+
+/* ===== 11. VÍDEOS (Floriano) ===== */
+.video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.6rem; }
+.video-card { background: #fff; border-radius: var(--raio); box-shadow: var(--sombra); padding: 1.3rem; }
+.video-card h3 { font-size: 1.15rem; margin-bottom: .2rem; }
+.video-box { aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--menta); margin: .8rem 0; display: grid; place-items: center; align-content: center; gap: .5rem; text-align: center; padding: 1rem; color: var(--petroleo); font-weight: 600; }
+.video-box .play { width: 54px; height: 54px; border-radius: 50%; background: var(--coral); display: grid; place-items: center; }
+.video-box .play::before { content: ""; border-left: 16px solid #1d1d1d; border-block: 10px solid transparent; margin-left: 4px; }
+.video-box video, .video-box iframe { width: 100%; height: 100%; border: 0; }
+.video-card summary { cursor: pointer; font-weight: 600; color: var(--petroleo); }
+
+/* ===== 12. TABLET E CELULAR ===== */
+@media (max-width: 900px) {
+  .hero-inner, .quiz-cta, .footer-grid { grid-template-columns: 1fr; }
+  .footer-grid { gap: 1.8rem; }
+  .arch { width: min(300px, 80%); }
+  .grid-h { grid-template-columns: 1fr; }
+  .grid-v { grid-template-columns: 1fr 1fr; }
+  .grid-v .card, .grid-v .card:nth-child(4), .grid-v .card:nth-child(5) { grid-column: auto; }
+  .grid-v .card:nth-child(5) { grid-column: 1 / -1; max-width: 50%; justify-self: center; }
+}
+@media (max-width: 760px) {
+  .menu-toggle { display: block; }
+  .main-nav { display: none; flex-direction: column; align-items: stretch; width: 100%; gap: .3rem; padding: .6rem 0 .8rem; }
+  .main-nav.aberto { display: flex; }
+  .main-nav a { padding: .8rem .4rem; font-size: 1.05rem; }
+  .main-nav a[href="quiz.html"] { text-align: center; }
+  .grid-h .card, .grid-h .card-destaque { flex-direction: column; }
+  .grid-h .card-foto, .grid-h .card-destaque .card-foto { flex-basis: auto; aspect-ratio: 4 / 5; min-height: 0; max-width: 260px; width: 100%; margin-inline: auto; }
+  .grid-v { grid-template-columns: 1fr; }
+  .grid-v .card:nth-child(5) { max-width: none; }
+  .quiz-cta { padding: 2rem 1.4rem; }
+  .site-footer { background-size: 90px; }
+}
+
+/* ===== 13. REDUZIR ANIMAÇÕES ===== */
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* Logo redonda em todas as áreas */
+.brand-logo,
+.footer-logo,
+.arch-badge,
+.feature-logo,
+.quiz-art img {
+  border-radius: 50%;   /* 50% = círculo perfeito */
+  object-fit: cover;    /* preenche o círculo sem esticar a imagem */
+}

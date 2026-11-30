@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laboratório de Descobertas — Ciência Viva</title>
+  <meta name="description" content="Quiz interativo: descubra com qual área da ciência você tem mais afinidade. Projeto Ciência Viva, SNCT 2026.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="logo.jpg">
+  <link rel="stylesheet" href="site.css"> <!-- cabeçalho, rodapé e botões compartilhados -->
+  <link rel="stylesheet" href="quiz.css"> <!-- estilos só do quiz (acabamento visual na etapa 3) -->
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="logo.jpg" alt="Logo do projeto Ciência Viva: flor com átomo" width="46" height="46">
+        <span class="brand-text">Ciência Viva<small>SNCT 2026</small></span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" class="main-nav" aria-label="Navegação principal">
+        <a href="index.html">Cientistas do Nordeste</a>
+        <a href="floriano.html">Ciência em Floriano</a>
+        <a href="laboratorio360.html">Laboratório 360°</a>
+        <a class="nav-quiz" href="quiz.html" aria-current="page">Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="quiz" data-area="neutro">
+    <!-- BANCADA: o fundo que muda de identidade (3 camadas, uma por área; o quiz.js ajusta a opacidade) -->
+    <div class="bancada" aria-hidden="true">
+      <div class="camada camada-humanas"></div>
+      <div class="camada camada-exatas"></div>
+      <div class="camada camada-bio"></div>
+    </div>
+
+    <div class="container palco">
+      <div class="painel">
+        <!-- decoração própria de cada área, dentro do painel (também controlada pelo quiz.js) -->
+        <div class="painel-deco" aria-hidden="true">
+          <div class="camada deco-humanas"></div>
+          <div class="camada deco-exatas"></div>
+          <div class="camada deco-bio"></div>
+        </div>
+
+        <!-- TELA 1: ABERTURA -->
+        <section id="tela-inicio" class="tela" aria-labelledby="titulo-inicio">
+          <div class="abertura">
+            <div class="abertura-texto">
+              <p class="kicker">Quiz da SNCT 2026 · Mulheres na Ciência</p>
+              <h1 id="titulo-inicio" tabindex="-1">Laboratório de Descobertas</h1>
+              <p class="lead">Todo grande conhecimento começa com uma pergunta. Explore suas curiosidades e descubra qual área da ciência mais desperta o seu interesse.</p>
+              <p class="nota">São 10 perguntas e não existe resposta certa. O resultado mostra afinidades e curiosidades; ele não mede inteligência, capacidade nem vocação profissional.</p>
+              <button type="button" class="btn" id="btn-comecar">Entrar no laboratório</button>
+              <p class="nota nota-som">A trilha sonora começa quando você entra e pode ser pausada ou silenciada no controle de som.</p>
+            </div>
+            <div class="abertura-arte">
+              <!-- logo5: símbolo feminino + átomo = emblema do projeto -->
+              <div class="arco"><img class="pixel" src="logo5_quiz.png" width="128" height="128" alt="Símbolo feminino com um átomo ao centro, em pixel art"></div>
+              <ul class="tres-areas" aria-label="As três áreas exploradas">
+                <li><span class="icone icone-humanas" role="img" aria-label="Pessoas em grupo"></span>Humanas</li>
+                <li><span class="icone icone-exatas" role="img" aria-label="Átomo"></span>Exatas</li>
+                <li><span class="icone icone-bio" role="img" aria-label="Folha"></span>Biológicas</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- TELA 2: PERGUNTAS (uma por vez; o texto vem de quiz.js) -->
+        <section id="tela-pergunta" class="tela" hidden aria-labelledby="texto-pergunta">
+          <p id="numero-pergunta" class="kicker"></p>
+          <ol id="progresso" class="progresso" aria-label="Progresso do quiz"></ol>
+          <form id="form-pergunta">
+            <fieldset>
+              <legend id="texto-pergunta" tabindex="-1"></legend>
+              <div id="lista-alternativas" class="alternativas"></div>
+            </fieldset>
+            <div class="botoes">
+              <button type="button" class="btn btn-outline" id="btn-voltar">Voltar</button>
+              <button type="submit" class="btn" id="btn-avancar" disabled>Próxima</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- TELA 3: TRANSIÇÃO (logo4: DNA + átomo, a ciência reunida) -->
+        <section id="tela-analise" class="tela" hidden aria-labelledby="titulo-analise">
+          <div class="analise">
+            <img class="pixel analise-logo" src="logo4_quiz.png" width="128" height="128" alt="">
+            <h2 id="titulo-analise" tabindex="-1">O laboratório está reunindo suas descobertas…</h2>
+          </div>
+        </section>
+
+        <!-- TELA 4: RESULTADO (montado por quiz.js) -->
+        <section id="tela-resultado" class="tela" hidden aria-labelledby="titulo-resultado">
+          <header class="resultado-topo">
+            <div class="resultado-selo" id="selo-resultado" aria-hidden="true"></div>
+            <div>
+              <p class="kicker">Resultado do laboratório</p>
+              <h2 id="titulo-resultado" tabindex="-1"></h2>
+            </div>
+          </header>
+          <p id="explicacao" class="explicacao"></p>
+          <ul id="tags-resultado" class="tags" aria-label="O que mais apareceu nas suas escolhas"></ul>
+
+          <h3>Suas afinidades</h3>
+          <div class="grafico">
+            <div id="grafico-anel" class="anel"></div>
+            <ul id="percentuais" class="percentuais"></ul>
+          </div>
+          <p class="nota">Este resultado mostra as afinidades das suas respostas neste quiz. Ele não avalia inteligência, capacidade nem vocação profissional.</p>
+
+          <h3 class="titulo-com-logo"><img class="pixel mini" src="logo2_quiz.png" width="40" height="40" alt="Mapa do Brasil em pixel art, com ícones de ciência">Cientistas para conhecer</h3>
+          <ul id="cientistas-resultado" class="cientistas"></ul>
+
+          <h3 id="titulo-floriano" hidden>Pesquisadoras de Floriano</h3>
+          <ul id="floriano-resultado" class="cientistas" hidden></ul>
+
+          <div class="botoes">
+            <button type="button" class="btn" id="btn-refazer">Refazer o quiz</button>
+            <a class="btn btn-outline" href="index.html">Voltar ao site</a>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- CONTROLE DE SOM: sempre visível; a música só começa depois do primeiro clique em "Entrar" -->
+    <div class="som" role="group" aria-label="Controle de som">
+      <button type="button" class="som-btn" id="btn-musica" aria-pressed="false" aria-label="Tocar trilha sonora"><span class="som-ico" aria-hidden="true"></span><span class="som-txt">Música</span></button>
+      <button type="button" class="som-btn" id="btn-mudo" aria-pressed="false" aria-label="Silenciar todos os sons"><span class="som-ico som-ico-mudo" aria-hidden="true"></span><span class="som-txt">Silenciar</span></button>
+      <label class="som-vol"><span class="sr-only">Volume da trilha sonora</span><input type="range" id="volume" min="0" max="100" value="35"></label>
+    </div>
+    <p id="aviso" class="sr-only" role="status" aria-live="polite"></p>
+    <audio id="audio-musica" src="musica%20ambiente.wav" loop preload="none"></audio>
+    <audio id="audio-efeito" src="acerto.wav" preload="none"></audio>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <img class="footer-logo" src="logo.jpg" alt="Logo do projeto Ciência Viva" width="62" height="62">
+        <p class="footer-title">Ciência Viva: Mulheres, Território e Descobertas</p>
+        <p>Toda menina pode ser cientista.</p>
+      </div>
+      <nav aria-label="Navegação do rodapé">
+        <p class="footer-label">Navegue</p>
+        <a href="index.html">Cientistas do Nordeste</a>
+        <a href="floriano.html">Ciência em Floriano</a>
+        <a href="quiz.html">Quiz</a>
+      </nav>
+      <div>
+        <p class="footer-label">Fontes e créditos</p>
+        <p>Biografias: Academia Brasileira de Ciências, UFPE, UEPB, UFRN e UFBA.</p>
+      </div>
+    </div>
+    <p class="footer-bottom container">SNCT 2026 · Floriano, Piauí</p>
+  </footer>
+
+  <!-- o main.js espera este modal na página; no quiz ele não é usado -->
+  <dialog id="modal" aria-labelledby="modal-titulo"><button class="modal-close" aria-label="Fechar janela">×</button><div id="modal-corpo"></div></dialog>
+
+  <script src="main.js"></script>  <!-- menu do celular e a lista "cientistas" -->
+  <script src="quiz.js"></script>
+</body>
+</html>

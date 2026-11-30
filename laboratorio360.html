@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laboratório 360° — Ciência Viva</title>
+  <meta name="description" content="Jogue o Laboratório 360° direto no navegador. Projeto Ciência Viva, SNCT 2026.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="logo.jpg">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="laboratorio360.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="logo.jpg" alt="Logo do projeto Ciência Viva: flor com átomo" width="46" height="46">
+        <span class="brand-text">Ciência Viva<small>SNCT 2026</small></span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" class="main-nav" aria-label="Navegação principal">
+        <a href="index.html">Cientistas do Nordeste</a>
+        <a href="floriano.html">Ciência em Floriano</a>
+        <a href="laboratorio360.html" aria-current="page">Laboratório 360°</a>
+        <a class="nav-quiz" href="quiz.html">Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="lab-pagina">
+      <div class="container">
+        <p class="eyebrow">Jogo educativo</p>
+        <h1>Laboratório 360°</h1>
+        <p class="lead">Explore o laboratório, converse com pesquisadores e cumpra as missões. Jogue aqui mesmo, no navegador.</p>
+
+        <div class="lab-moldura" id="lab-moldura">
+          <iframe id="lab-jogo" title="Laboratório 360° — jogo" src="laboratorio360/index.html" allow="autoplay; fullscreen; gamepad" allowfullscreen loading="lazy"></iframe>
+          <div class="lab-aviso" id="lab-aviso" hidden>
+            <p><strong>O jogo ainda não está disponível nesta publicação.</strong></p>
+            <p>Os arquivos da exportação web ainda não foram colocados na pasta <code>laboratorio360/</code>.</p>
+          </div>
+        </div>
+
+        <div class="button-row lab-acoes">
+          <button class="btn" type="button" id="lab-tela-cheia">Tela cheia</button>
+          <a class="btn btn-outline" href="laboratorio360/index.html" target="_blank" rel="noopener">Abrir em nova aba</a>
+        </div>
+
+        <p class="lab-dica-celular" id="lab-dica-celular">No celular, vire o aparelho na horizontal e use o botão “Tela cheia”.</p>
+
+        <div class="lab-controles">
+          <h2>Como jogar</h2>
+          <ul>
+            <li><b>W A S D</b> ou <b>setas</b>: andar</li>
+            <li><b>E</b>: interagir</li>
+            <li><b>I</b> ou <b>Tab</b>: inventário</li>
+            <li><b>L</b>: atlas · <b>M</b>: missões</li>
+            <li><b>Esc</b>: pausa</li>
+          </ul>
+          <p>O jogo usa o teclado. Clique na tela do jogo antes de começar para ele receber as teclas.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <img class="footer-logo" src="logo.jpg" alt="Logo do projeto Ciência Viva" width="62" height="62">
+        <p class="footer-title">Ciência Viva: Mulheres, Território e Descobertas</p>
+        <p>Toda menina pode ser cientista. Valorizar as mulheres na ciência é construir um futuro mais justo.</p>
+      </div>
+      <nav aria-label="Navegação do rodapé">
+        <p class="footer-label">Navegue</p>
+        <a href="index.html">Cientistas do Nordeste</a>
+        <a href="floriano.html">Ciência em Floriano</a>
+        <a href="quiz.html">Quiz</a>
+      </nav>
+      <div>
+        <p class="footer-label">Equipe Cientistas do Futuro</p>
+        <ul class="tags"><li>Juan</li><li>Rute</li><li>Tanandra</li><li>Cind</li><li>Vinícius</li></ul>
+      </div>
+      <div>
+        <p class="footer-label">Fontes e créditos</p>
+        <p>Biografias: Academia Brasileira de Ciências, UFPE, UEPB, UFRN e UFBA. Créditos das fotos: <em>a preencher</em>.</p>
+      </div>
+    </div>
+    <p class="footer-bottom container">SNCT 2026 · Floriano, Piauí</p>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    (function () {
+      var jogo = document.getElementById("lab-jogo"), aviso = document.getElementById("lab-aviso");
+      // Se a exportação web não estiver na pasta, mostra um aviso em vez de uma moldura vazia/erro.
+      if (location.protocol !== "file:") {
+        fetch("laboratorio360/index.html", { method: "HEAD" }).then(function (r) {
+          if (!r.ok) { jogo.hidden = true; aviso.hidden = false; }
+        }).catch(function () {});
+      }
+      document.getElementById("lab-tela-cheia").addEventListener("click", function () {
+        var m = document.getElementById("lab-moldura");
+        var f = m.requestFullscreen || m.webkitRequestFullscreen;
+        if (f) { f.call(m); jogo.focus(); } else { window.open("laboratorio360/index.html", "_blank", "noopener"); }
+      });
+      jogo.addEventListener("load", function () { try { jogo.contentWindow.focus(); } catch (e) {} });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ciência em Floriano — Ciência Viva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <!-- CABEÇALHO. A logo é o arquivo img/logo.svg: substitua o arquivo (ou o nome em src) nas 3 páginas. -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="logo.jpg" alt="Logo do projeto Ciência Viva: flor com átomo">
+        <span class="brand-text">Ciência Viva<small>SNCT 2026</small></span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" class="main-nav" aria-label="Navegação principal">
+        <a href="index.html">Cientistas do Nordeste</a>
+        <a href="floriano.html" aria-current="page">Ciência em Floriano</a>
+        <a href="quiz.html">Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- BANNER -->
+    <section class="page-banner">
+      <div class="container hero-inner">
+        <div>
+          <p class="eyebrow">Floriano · Piauí</p>
+          <h1>A ciência acontece aqui.</h1>
+          <p class="lead">Nas escolas, nos institutos, nas universidades e nos espaços de pesquisa da nossa região, mulheres estudam, ensinam e descobrem todos os dias.</p>
+          <a class="btn btn-primary" href="#pesquisadoras">Conheça as pesquisadoras</a>
+        </div>
+        <div class="selo" aria-hidden="true"><strong>Floriano</strong><span>Piauí</span></div>
+      </div>
+    </section>
+
+    <!-- INTRODUÇÃO -->
+    <section class="section">
+      <div class="container narrow">
+        <h2>Ciência perto de nós</h2>
+        <p>Nem toda descoberta acontece longe. Aqui apresentamos pesquisadoras de Floriano e suas áreas de atuação, como biologia, tecnologia, meio ambiente, ciências sociais e ciências exatas.</p>
+        <!-- Se quiserem, acrescentem um parágrafo sobre a produção científica local, só com informações confirmadas. -->
+      </div>
+    </section>
+
+    <!-- CARTÕES (gerados por js/floriano.js) -->
+    <section class="section section-alt" id="pesquisadoras">
+      <div class="container">
+        <p class="eyebrow">Ciência local</p>
+        <h2>Pesquisadoras de Floriano</h2>
+        <p class="section-sub">Clique em um cartão para conhecer cada história.</p>
+        <div class="card-grid grid-v" id="grade-floriano"></div>
+      </div>
+    </section>
+
+    <!-- ENTREVISTAS (geradas por js/floriano.js) -->
+    <section class="section" id="entrevistas">
+      <div class="container">
+        <p class="eyebrow">Em vídeo</p>
+        <h2>Entrevistas</h2>
+        <p class="section-sub">Conversas com as pesquisadoras, com transcrição para quem preferir ler.</p>
+        <div class="video-grid" id="grade-videos"></div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO FINAL -->
+    <section class="section">
+      <div class="container">
+        <div class="feature">
+          <img class="feature-logo" src="logo.jpg" alt="">
+          <blockquote>Reconhecer a ciência local é mostrar que o futuro também começa aqui.</blockquote>
+          <p>Conheça outras cientistas nordestinas ou teste seus conhecimentos no quiz.</p>
+          <div class="button-row center">
+            <a class="btn btn-primary" href="index.html#cientistas">Cientistas do Nordeste</a>
+            <a class="btn btn-light" href="quiz.html">Fazer o quiz</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <img class="footer-logo" src="logo.jpg" alt="Logo do projeto Ciência Viva">
+        <p class="footer-title">Ciência Viva: Mulheres, Território e Descobertas</p>
+        <p>Toda menina pode ser cientista. Valorizar as mulheres na ciência é construir um futuro mais justo.</p>
+      </div>
+      <nav aria-label="Navegação do rodapé">
+        <p class="footer-label">Navegue</p>
+        <a href="index.html">Cientistas do Nordeste</a>
+        <a href="floriano.html">Ciência em Floriano</a>
+        <a href="quiz.html">Quiz</a>
+      </nav>
+      <div>
+        <p class="footer-label">Equipe Cientistas do Futuro</p>
+        <ul class="tags"><li>João</li><li>Roti</li><li>Tanandra</li><li>Cindy</li><li>Vinícius</li></ul>
+      </div>
+      <div>
+        <p class="footer-label">Fontes e créditos</p>
+        <!-- Liste aqui as fontes das biografias e os créditos de cada foto. -->
+        <p>Biografias: Academia Brasileira de Ciências, UFPE, UEPB, UFRN e UFBA. Créditos das fotos: <em>a preencher</em>.</p>
+      </div>
+    </div>
+    <p class="footer-bottom container">SNCT 2026 · Floriano, Piauí</p>
+  </footer>
+
+  <dialog id="modal" aria-labelledby="modal-titulo">
+    <button class="modal-close" aria-label="Fechar janela">×</button>
+    <div id="modal-corpo"></div>
+  </dialog>
+
+  <script src="main.js"></script>
+  <script src="floriano.js"></script>
+</body>
+</html>
